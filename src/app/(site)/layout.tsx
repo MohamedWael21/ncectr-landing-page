@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Cairo } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -23,14 +23,14 @@ export const metadata: Metadata = {
   authors: [{ name: "Cairo University" }],
 };
 
-export default function RootLayout({
+export default function SiteLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl" className={cairo.variable}>
-      <body className={`${cairo.className} min-h-screen bg-background text-foreground antialiased selection:bg-accent-light selection:text-dark`}>
+    <html lang="ar" dir="rtl" className={cairo.variable} suppressHydrationWarning>
+      <body className={`${cairo.className} min-h-screen bg-background text-foreground antialiased selection:bg-accent-light selection:text-dark`} suppressHydrationWarning>
         {children}
       </body>
     </html>

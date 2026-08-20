@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NCECTR Landing Page & Embedded Sanity Studio
+
+Official web portal for the National Center of Environmental and Clinical Toxicology Research (NECTR) – Cairo University. Built with Next.js App Router, TypeScript, Tailwind CSS, and embedded Sanity CMS.
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### 1. Environment Configuration
+
+Copy `.env.example` to `.env.local` and set your Sanity credentials:
+
+```bash
+cp .env.example .env.local
+```
+
+Required variables in `.env.local`:
+
+```env
+NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id_here
+NEXT_PUBLIC_SANITY_DATASET=production
+```
+
+### 2. Development Server
+
+Start the Next.js development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Website Application (Arabic RTL)**: [http://localhost:3000](http://localhost:3000)
+- **Sanity Studio (Embedded CMS)**: [http://localhost:3000/studio](http://localhost:3000/studio)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+##  Sanity CMS & CLI Operations
 
-## Learn More
+Sanity Studio is embedded directly into the Next.js App Router at `/studio`. Both the landing page and Studio are deployed together as a single unified application.
 
-To learn more about Next.js, take a look at the following resources:
+### Useful CLI Commands
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Run Sanity CLI commands from the project root using `npx`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# Login to Sanity account
+npx sanity login
 
-## Deploy on Vercel
+# Open Sanity Management Console
+npx sanity manage
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Add CORS origin
+npx sanity cors add
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### CORS Configuration
+
+- **Local Development**: Ensure `http://localhost:3000` is added to your Sanity project's CORS origins (with credentials allowed).
+- **Production Deployment Note**: Before deploying to production, add your production custom domain (e.g., `https://your-domain.com`) to Sanity's CORS origins via `npx sanity cors add` or the Sanity Management Dashboard.
+
+---
+
+##  Architecture & Route Isolation
+
+- `src/app/(site)`: Route group containing the public Arabic RTL landing page, Cairo typography, and design system global CSS.
+- `src/app/studio/[[...tool]]`: Isolated catch-all route embedding Sanity Studio with custom LTR viewport setup and `noindex` metadata.
