@@ -1,6 +1,8 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 
+import { schemaTypes } from "@/sanity/schemas";
+
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "758x027x";
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
 
@@ -13,9 +15,31 @@ export default defineConfig({
 
   basePath: "/studio",
 
-  plugins: [structureTool()],
+  plugins: [
+    structureTool({
+      structure: (S) =>
+        S.list()
+          .title("محتوى الموقع")
+          .items([
+            S.listItem()
+              .title("القائمة الرئيسية (Navigation)")
+              .child(
+                S.document()
+                  .schemaType("navigation")
+                  .documentId("navigation")
+              ),
+            S.listItem()
+              .title("القسم الرئيسي (Hero Section)")
+              .child(
+                S.document()
+                  .schemaType("hero")
+                  .documentId("hero")
+              ),
+          ]),
+    }),
+  ],
 
   schema: {
-    types: [],
+    types: schemaTypes,
   },
 });

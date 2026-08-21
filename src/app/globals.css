@@ -2,37 +2,37 @@
 
 @layer base {
   :root {
-    /* Background & Surface Palette */
-    --color-bg: #F7F7F5;
+    /* Architectural Black & White Dual-Tone Canvas & Surface Palette */
+    --color-bg: #F8F8F6;
     --color-surface: #FFFFFF;
-    --color-white-soft: #FAFAF8;
+    --color-white-soft: #F2F2EF;
 
-    /* Foreground & Dark Tones */
-    --color-foreground: #202020;
-    --color-dark: #181818;
-    --color-dark-soft: #2A2A2A;
+    /* Pitch Black Text & High Contrast Tones */
+    --color-foreground: #0B0C0E;
+    --color-dark: #0B0C0E;
+    --color-dark-soft: #1E2024;
 
-    /* Neutral Gray Scale */
-    --color-muted: #6B6B6B;
-    --color-muted-light: #A3A3A3;
-    --color-border: #E2E2DE;
-    --color-border-subtle: #ECECE8;
+    /* Crisp Slate Monochrome Scale */
+    --color-muted: #525866;
+    --color-muted-light: #868C98;
+    --color-border: #E2E2DF;
+    --color-border-subtle: #EDEDE9;
 
-    /* Subtle Institutional Accent */
-    --color-accent: #7C8A87;
-    --color-accent-dark: #5F6B68;
-    --color-accent-light: #DDE3E1;
-    --color-accent-subtle: #F0F4F3;
+    /* Pitch Black & Stark White Accents */
+    --color-accent: #0B0C0E;
+    --color-accent-dark: #000000;
+    --color-accent-light: #FFFFFF;
+    --color-accent-subtle: #F0F0ED;
 
     /* Card & Focus States */
     --color-card: #FFFFFF;
-    --color-card-muted: #FAFAF8;
-    --color-focus: #5F6B68;
+    --color-card-muted: #F2F2EF;
+    --color-focus: #0B0C0E;
 
-    /* Shadow tokens */
-    --shadow-sm: 0 1px 2px 0 rgba(24, 24, 24, 0.03);
-    --shadow-md: 0 4px 6px -1px rgba(24, 24, 24, 0.04), 0 2px 4px -2px rgba(24, 24, 24, 0.03);
-    --shadow-lg: 0 10px 15px -3px rgba(24, 24, 24, 0.05), 0 4px 6px -4px rgba(24, 24, 24, 0.02);
+    /* Precision subtle shadow tokens */
+    --shadow-sm: 0 1px 3px 0 rgba(11, 12, 14, 0.04);
+    --shadow-md: 0 4px 10px -1px rgba(11, 12, 14, 0.06), 0 2px 4px -2px rgba(11, 12, 14, 0.04);
+    --shadow-lg: 0 16px 24px -4px rgba(11, 12, 14, 0.08), 0 6px 8px -4px rgba(11, 12, 14, 0.04);
 
     /* Radius & Spacing */
     --radius-sm: 4px;
