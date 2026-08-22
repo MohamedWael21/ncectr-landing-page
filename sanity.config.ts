@@ -35,6 +35,13 @@ export default defineConfig({
                   .schemaType("hero")
                   .documentId("hero")
               ),
+            S.listItem()
+              .title("عن المركز (About Section)")
+              .child(
+                S.document()
+                  .schemaType("about")
+                  .documentId("about")
+              ),
           ]),
     }),
   ],

@@ -66,3 +66,20 @@ export interface HeroData {
   secondaryCta?: CtaData;
   image?: HeroImageData;
 }
+
+export interface AboutHighlightData {
+  value: string;
+  label: string;
+  icon: string;
+}
+
+export interface AboutData {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  history?: any[];
+  highlights?: AboutHighlightData[];
+  teamDescription?: string;
+  image?: SanityImageData;
+}
+

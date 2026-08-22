@@ -50,3 +50,28 @@ export const HERO_QUERY = groq`
     }
   }
 `;
+
+export const ABOUT_QUERY = groq`
+  *[_type == "about"][0] {
+    eyebrow,
+    title,
+    description,
+    history,
+    highlights[] {
+      value,
+      label,
+      icon
+    },
+    teamDescription,
+    image {
+      asset-> {
+        _id,
+        url
+      },
+      alt,
+      hotspot,
+      crop
+    }
+  }
+`;
+
