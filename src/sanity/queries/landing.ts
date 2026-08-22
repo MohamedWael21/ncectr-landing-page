@@ -75,3 +75,18 @@ export const ABOUT_QUERY = groq`
   }
 `;
 
+export const SERVICES_QUERY = groq`
+  *[_type == "services"][0] {
+    eyebrow,
+    title,
+    description,
+    items[] {
+      _key,
+      title,
+      description,
+      icon,
+      order,
+      isVisible
+    }
+  }
+`;

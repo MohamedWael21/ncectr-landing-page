@@ -1,3 +1,19 @@
+// Portable Text block type (covers Sanity block content without pulling in @portabletext/types)
+export interface PortableTextSpan {
+  _key: string;
+  _type: "span";
+  text: string;
+  marks?: string[];
+}
+
+export interface PortableTextBlock {
+  _key: string;
+  _type: string;
+  style?: string;
+  children?: PortableTextSpan[];
+  markDefs?: Record<string, unknown>[];
+}
+
 export interface CtaData {
   label: string;
   href: string;
@@ -77,9 +93,24 @@ export interface AboutData {
   eyebrow?: string;
   title?: string;
   description?: string;
-  history?: any[];
+  history?: PortableTextBlock[];
   highlights?: AboutHighlightData[];
   teamDescription?: string;
   image?: SanityImageData;
 }
 
+export interface ServiceItem {
+  _key: string;
+  title: string;
+  description: string;
+  icon: string;
+  order: number;
+  isVisible: boolean;
+}
+
+export interface ServicesData {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  items?: ServiceItem[];
+}

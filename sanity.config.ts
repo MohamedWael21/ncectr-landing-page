@@ -42,6 +42,13 @@ export default defineConfig({
                   .schemaType("about")
                   .documentId("about")
               ),
+            S.listItem()
+              .title("خدمات المركز (Services Section)")
+              .child(
+                S.document()
+                  .schemaType("services")
+                  .documentId("services")
+              ),
           ]),
     }),
   ],
