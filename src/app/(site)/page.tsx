@@ -2,18 +2,21 @@ import { Navbar } from "@/components/landing/navbar";
 import { Hero } from "@/components/landing/hero";
 import { About } from "@/components/landing/about";
 import { Services } from "@/components/landing/services";
+import { Training } from "@/components/landing/training";
 import { sanityFetch } from "@/sanity/lib/client";
 import {
   NAVIGATION_QUERY,
   HERO_QUERY,
   ABOUT_QUERY,
   SERVICES_QUERY,
+  TRAINING_QUERY,
 } from "@/sanity/queries/landing";
 import {
   NavigationData,
   HeroData,
   AboutData,
   ServicesData,
+  TrainingData,
 } from "@/types/landing";
 
 export const revalidate = 0; // Fresh content fetch during development/editing
@@ -23,20 +26,23 @@ export default async function Home() {
   let heroData: HeroData | undefined;
   let aboutData: AboutData | undefined;
   let servicesData: ServicesData | undefined;
+  let trainingData: TrainingData | undefined;
 
   try {
-    const [navResult, heroResult, aboutResult, servicesResult] =
+    const [navResult, heroResult, aboutResult, servicesResult, trainingResult] =
       await Promise.all([
         sanityFetch<NavigationData>({ query: NAVIGATION_QUERY }),
         sanityFetch<HeroData>({ query: HERO_QUERY }),
         sanityFetch<AboutData>({ query: ABOUT_QUERY }),
         sanityFetch<ServicesData>({ query: SERVICES_QUERY }),
+        sanityFetch<TrainingData>({ query: TRAINING_QUERY }),
       ]);
 
     navData = navResult || undefined;
     heroData = heroResult || undefined;
     aboutData = aboutResult || undefined;
     servicesData = servicesResult || undefined;
+    trainingData = trainingResult || undefined;
   } catch (error) {
     console.error("Failed to fetch Sanity content for landing page:", error);
     // Fallbacks inside components handle undefined gracefully
@@ -49,7 +55,9 @@ export default async function Home() {
         <Hero data={heroData} />
         <About data={aboutData} />
         <Services data={servicesData} />
+        <Training data={trainingData} />
       </main>
     </>
   );
 }
+

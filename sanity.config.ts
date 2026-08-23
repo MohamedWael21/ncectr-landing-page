@@ -49,6 +49,13 @@ export default defineConfig({
                   .schemaType("services")
                   .documentId("services")
               ),
+            S.listItem()
+              .title("التدريب والتعليم (Training Section)")
+              .child(
+                S.document()
+                  .schemaType("training")
+                  .documentId("training")
+              ),
           ]),
     }),
   ],

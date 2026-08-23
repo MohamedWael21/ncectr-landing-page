@@ -126,3 +126,37 @@ export interface ServicesData {
   description?: string;
   items?: ServiceItem[];
 }
+
+export interface TrainingProgram {
+  _key?: string;
+  title: string;
+  description: string;
+  icon: string;
+  order: number;
+  isVisible: boolean;
+}
+
+export interface TrainingAudience {
+  _key?: string;
+  title: string;
+  icon: string;
+  order: number;
+  isVisible: boolean;
+}
+
+export interface TrainingCollaboration {
+  title?: string;
+  description?: string;
+}
+
+export interface TrainingData {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  introduction?: PortableTextBlock[];
+  programs?: TrainingProgram[];
+  audiences?: TrainingAudience[];
+  collaboration?: TrainingCollaboration;
+  cta?: CtaData;
+}
+

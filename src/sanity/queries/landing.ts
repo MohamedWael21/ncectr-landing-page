@@ -100,3 +100,36 @@ export const SERVICES_QUERY = groq`
     }
   }
 `;
+
+export const TRAINING_QUERY = groq`
+  *[_type == "training"][0] {
+    eyebrow,
+    title,
+    description,
+    introduction,
+    programs[] {
+      _key,
+      title,
+      description,
+      icon,
+      order,
+      isVisible
+    },
+    audiences[] {
+      _key,
+      title,
+      icon,
+      order,
+      isVisible
+    },
+    collaboration {
+      title,
+      description
+    },
+    cta {
+      label,
+      href
+    }
+  }
+`;
+
