@@ -275,9 +275,12 @@ export function Services({ data }: ServicesProps) {
           position: relative;
           max-width: 80rem;
           margin: 0 auto;
-          padding: 0 1.5rem;
+          padding: 0 0.75rem;
         }
 
+        @media (min-width: 400px) {
+          .services-container { padding: 0 1.25rem; }
+        }
         @media (min-width: 640px) {
           .services-container { padding: 0 2rem; }
         }
@@ -461,13 +464,21 @@ export function Services({ data }: ServicesProps) {
           transform: scaleY(1);
         }
 
-        /* Row inner layout */
+        /* Row inner layout — tightest on 320px screens */
         .services-row__inner {
           display: grid;
-          grid-template-columns: 2.5rem 2.75rem 1fr;
+          grid-template-columns: 1.75rem 2.25rem 1fr;
           align-items: start;
-          gap: 0 1.25rem;
-          padding: 1.5rem 1.25rem 1.5rem 1rem;
+          gap: 0 0.5rem;
+          padding: 1.25rem 0.75rem 1.25rem 0.75rem;
+        }
+
+        @media (min-width: 400px) {
+          .services-row__inner {
+            grid-template-columns: 2.25rem 2.5rem 1fr;
+            gap: 0 0.875rem;
+            padding: 1.375rem 1rem 1.375rem 0.875rem;
+          }
         }
 
         @media (min-width: 640px) {

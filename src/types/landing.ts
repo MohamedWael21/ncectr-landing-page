@@ -75,12 +75,24 @@ export interface HeroImageData {
   };
 }
 
+export interface HeroLogoItem {
+  _key: string;
+  image?: {
+    asset?: {
+      _id: string;
+      url: string;
+    };
+  };
+  alt?: string;
+}
+
 export interface HeroData {
   title?: string;
   description?: string;
   primaryCta?: CtaData;
   secondaryCta?: CtaData;
   image?: HeroImageData;
+  logos?: HeroLogoItem[];
 }
 
 export interface AboutHighlightData {

@@ -72,16 +72,16 @@ export function Navbar({ data }: NavbarProps) {
       className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 bg-[#0B0C0E] border-b border-[#22252A] ${isScrolled ? "py-3 shadow-md" : "py-4"
         }`}
     >
-      <Container className="flex items-center justify-between gap-4">
+      <Container className="flex items-center justify-between gap-1 sm:gap-4">
         {/* Brand Area */}
         <Link
           href="/"
           className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-md p-1"
           aria-label={`${brandName} - ${brandSubtitle}`}
         >
-          {/* Institutional Logo Container / Image */}
+          {/* Logo image or icon */}
           {logoUrl ? (
-            <div className="relative w-12 h-12 md:w-13 md:h-13 rounded-lg overflow-hidden bg-white p-1 shadow-sm transition-transform duration-200 group-hover:scale-105 shrink-0 flex items-center justify-center">
+            <div className="relative w-9 h-9 sm:w-12 sm:h-12 rounded-lg overflow-hidden bg-white p-1 shadow-sm transition-transform duration-200 group-hover:scale-105 shrink-0 flex items-center justify-center">
               <Image
                 src={logoUrl}
                 alt={logoAlt}
@@ -91,9 +91,9 @@ export function Navbar({ data }: NavbarProps) {
               />
             </div>
           ) : (
-            <div className="w-12 h-12 md:w-13 md:h-13 rounded-lg bg-white/10 text-white flex items-center justify-center border border-white/15 shadow-sm transition-transform duration-200 group-hover:scale-105 shrink-0">
+            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-lg bg-white/10 text-white flex items-center justify-center border border-white/15 shadow-sm transition-transform duration-200 group-hover:scale-105 shrink-0">
               <svg
-                className="w-7 h-7 text-white"
+                className="w-5 h-5 sm:w-7 sm:h-7 text-white"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -106,18 +106,20 @@ export function Navbar({ data }: NavbarProps) {
             </div>
           )}
 
-          <div className="flex flex-col text-right">
-            <span className="text-body-medium font-bold text-white leading-tight group-hover:text-slate-300 transition-colors">
-              {brandName}
+          {/* Brand text — abbreviated on xs, full on sm+ */}
+          <div className="flex flex-col text-right min-w-0">
+            <span className="text-small sm:text-body-medium font-bold text-white leading-tight group-hover:text-slate-300 transition-colors truncate max-w-[160px] sm:max-w-none">
+              <span className="hidden sm:inline">{brandName}</span>
+              <span className="sm:hidden">{SITE_CONFIG.shortNameAr}</span>
             </span>
-            <span className="text-small text-slate-400 font-normal leading-tight">
+            <span className="hidden sm:block text-small text-slate-400 font-normal leading-tight">
               {brandSubtitle}
             </span>
           </div>
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="القائمة الرئيسية">
+        <nav className="hidden xl:flex items-center gap-1 2xl:gap-2" aria-label="القائمة الرئيسية">
           {sortedItems.map((item, idx) => (
             <Link
               key={idx}
@@ -130,7 +132,7 @@ export function Navbar({ data }: NavbarProps) {
         </nav>
 
         {/* Desktop CTA Button (Stark White on Pitch Black Header) */}
-        <div className="hidden lg:flex items-center">
+        <div className="hidden xl:flex items-center">
           <Link
             href={ctaHref}
             className="inline-flex items-center gap-2 px-4.5 py-2 text-small font-bold text-[#0B0C0E] bg-white hover:bg-slate-100 rounded-md transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 active:scale-[0.98]"
@@ -144,7 +146,8 @@ export function Navbar({ data }: NavbarProps) {
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 rounded-md text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 cursor-pointer"
+          className="xl:hidden p-2 rounded-md text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 cursor-pointer shrink-0"
+          style={{ touchAction: "manipulation", WebkitTapHighlightColor: "transparent" }}
           aria-expanded={mobileMenuOpen}
           aria-label={mobileMenuOpen ? "إغلاق القائمة" : "فتح القائمة الرئيسية"}
         >
@@ -152,42 +155,45 @@ export function Navbar({ data }: NavbarProps) {
         </button>
       </Container>
 
-      {/* Mobile Overlay Menu Drawer */}
-      <div
-        className={`lg:hidden absolute top-full right-0 left-0 h-[calc(100dvh-100%)] z-40 bg-[#0B0C0E]/98 backdrop-blur-2xl border-b border-[#22252A] shadow-xl flex flex-col justify-between p-6 overflow-y-auto transition-all duration-300 ease-in-out ${mobileMenuOpen
-          ? "opacity-100 translate-y-0 pointer-events-auto visible"
-          : "opacity-0 -translate-y-3 pointer-events-none invisible"
-          }`}
-      >
-        <nav className="flex flex-col gap-2" aria-label="قائمة الهاتف">
-          {sortedItems.map((item, idx) => (
-            <Link
-              key={idx}
-              href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-3 px-4 py-3 text-body-medium font-semibold text-slate-200 hover:text-white hover:bg-white/10 rounded-md transition-all duration-200 border-b border-white/5 last:border-none active:scale-[0.99]"
-            >
-              {item.icon && (
-                <span className="text-slate-400">
-                  {getDynamicIcon(item.icon, { className: "w-5 h-5" })}
-                </span>
-              )}
-              <span>{item.title}</span>
-            </Link>
-          ))}
-        </nav>
+      {/* Mobile Overlay Menu Drawer — conditionally rendered so it is fully
+          removed from the DOM (and touch hit-tree) when closed. This avoids
+          the iOS Safari / Android WebView bug where invisible overlays with
+          `pointer-events-none` still intercept taps on elements beneath them. */}
+      {mobileMenuOpen && (
+        <div
+          className="xl:hidden absolute top-full right-0 left-0 h-[calc(100dvh-100%)] z-40 bg-[#0B0C0E]/98 border-b border-[#22252A] shadow-xl flex flex-col justify-between p-6 overflow-y-auto"
+          style={{ animation: "menuSlideIn 0.2s ease-out" }}
+        >
+          <nav className="flex flex-col gap-2" aria-label="قائمة الهاتف">
+            {sortedItems.map((item, idx) => (
+              <Link
+                key={idx}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-3 px-4 py-3 text-body-medium font-semibold text-slate-200 hover:text-white hover:bg-white/10 rounded-md transition-colors duration-150 border-b border-white/5 last:border-none"
+              >
+                {item.icon && (
+                  <span className="text-slate-400">
+                    {getDynamicIcon(item.icon, { className: "w-5 h-5" })}
+                  </span>
+                )}
+                <span>{item.title}</span>
+              </Link>
+            ))}
+          </nav>
 
-        <div className="mt-8 pt-4 border-t border-white/10 shrink-0">
-          <Link
-            href={ctaHref}
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center justify-center gap-2 w-full px-5 py-3 text-body-medium font-bold text-[#0B0C0E] bg-white hover:bg-slate-100 rounded-md transition-all shadow-md text-center active:scale-[0.98]"
-          >
-            <span>{ctaLabel}</span>
-            <ArrowLeft className="w-4 h-4 text-[#0B0C0E]" />
-          </Link>
+          <div className="mt-8 pt-4 border-t border-white/10 shrink-0">
+            <Link
+              href={ctaHref}
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-center gap-2 w-full px-5 py-3 text-body-medium font-bold text-[#0B0C0E] bg-white hover:bg-slate-100 rounded-md transition-colors shadow-md text-center"
+            >
+              <span>{ctaLabel}</span>
+              <ArrowLeft className="w-4 h-4 text-[#0B0C0E]" />
+            </Link>
+          </div>
         </div>
-      </div>
+      )}
     </header>
   );
 }

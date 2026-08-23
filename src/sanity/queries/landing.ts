@@ -47,6 +47,16 @@ export const HERO_QUERY = groq`
       alt,
       hotspot,
       crop
+    },
+    logos[] {
+      _key,
+      image {
+        asset-> {
+          _id,
+          url
+        }
+      },
+      alt
     }
   }
 `;

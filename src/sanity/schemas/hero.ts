@@ -41,7 +41,8 @@ export const hero = defineType({
     }),
     defineField({
       name: "image",
-      title: "الصورة الرئيسية للقسم",
+      title: "صورة الخلفية الرئيسية",
+      description: "تُعرض كخلفية كاملة للقسم الرئيسي مع طبقة تعتيم فوقها",
       type: "image",
       options: {
         hotspot: true,
@@ -54,6 +55,42 @@ export const hero = defineType({
           description: "وصف للصورة لتعزيز إمكانية الوصول وSEO",
         }),
       ],
+    }),
+    defineField({
+      name: "logos",
+      title: "الشعارات (Logos)",
+      description: "أضف حتى 3 شعارات لجهات الشراكة أو الاعتماد — تظهر على يسار القسم الرئيسي",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          name: "logoItem",
+          title: "شعار",
+          fields: [
+            defineField({
+              name: "image",
+              title: "صورة الشعار",
+              type: "image",
+              options: { hotspot: true },
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "alt",
+              title: "اسم الجهة (Alt Text)",
+              type: "string",
+              description: "اسم الجهة التي ينتمي إليها الشعار",
+              validation: (Rule) => Rule.required(),
+            }),
+          ],
+          preview: {
+            select: {
+              title: "alt",
+              media: "image",
+            },
+          },
+        },
+      ],
+      validation: (Rule) => Rule.max(3).error("الحد الأقصى للشعارات هو 3"),
     }),
   ],
   preview: {

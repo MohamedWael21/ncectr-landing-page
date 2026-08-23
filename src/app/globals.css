@@ -157,3 +157,27 @@ body {
 .transition-fade {
   transition: opacity 0.2s ease-in-out;
 }
+
+/* ── Hero Section ─────────────────────────────────────────────────────────── */
+.hero-section {
+  isolation: isolate;
+}
+
+.hero-bg {
+  will-change: transform;
+}
+
+.hero-logo-frame {
+  will-change: transform, box-shadow;
+}
+
+@keyframes menuSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

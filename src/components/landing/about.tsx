@@ -224,7 +224,7 @@ export function About({ data }: AboutProps) {
 
         {/* Highlights / Key Facts Grid */}
         <div className="mt-16 md:mt-20 pt-12 border-t border-neutral-200/80">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
             {highlights.map((item, index) => {
               const IconComponent = iconMap[item.icon] || Info;
               return (
