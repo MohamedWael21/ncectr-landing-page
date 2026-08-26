@@ -133,3 +133,38 @@ export const TRAINING_QUERY = groq`
   }
 `;
 
+export const CONTACT_QUERY = groq`
+  *[_type == "contact"][0] {
+    eyebrow,
+    title,
+    description,
+    contactDetails {
+      address,
+      phone,
+      affiliation
+    },
+    form {
+      title,
+      description,
+      nameLabel,
+      emailLabel,
+      phoneLabel,
+      subjectLabel,
+      messageLabel,
+      submitLabel,
+      loadingLabel,
+      successMessage,
+      errorMessage,
+      nameValidation,
+      emailValidation,
+      subjectValidation,
+      messageValidation
+    },
+    map {
+      enabled,
+      url
+    }
+  }
+`;
+
+

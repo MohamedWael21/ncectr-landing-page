@@ -56,6 +56,13 @@ export default defineConfig({
                   .schemaType("training")
                   .documentId("training")
               ),
+            S.listItem()
+              .title("تواصل معنا (Contact Section)")
+              .child(
+                S.document()
+                  .schemaType("contact")
+                  .documentId("contact")
+              ),
           ]),
     }),
   ],

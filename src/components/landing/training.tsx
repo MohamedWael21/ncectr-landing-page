@@ -1,6 +1,6 @@
 "use client";
 
-import React, { ElementType } from "react";
+import React from "react";
 import Link from "next/link";
 import { PortableText, PortableTextComponents } from "@portabletext/react";
 import {
@@ -15,11 +15,7 @@ import {
   Building2,
   type LucideIcon,
 } from "lucide-react";
-import {
-  TrainingData,
-  TrainingProgram,
-  TrainingAudience,
-} from "@/types/landing";
+import { TrainingData } from "@/types/landing";
 
 // ─── Lucide Icon Registry ──────────────────────────────────────────────────────
 const ICON_MAP: Record<string, LucideIcon> = {

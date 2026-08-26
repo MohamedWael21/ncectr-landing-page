@@ -160,3 +160,50 @@ export interface TrainingData {
   cta?: CtaData;
 }
 
+export interface ContactDetailsData {
+  address?: string;
+  phone?: string;
+  affiliation?: string;
+}
+
+export interface ContactFormValidationData {
+  name?: string;
+  email?: string;
+  subject?: string;
+  message?: string;
+}
+
+export interface ContactFormData {
+  title?: string;
+  description?: string;
+  nameLabel?: string;
+  emailLabel?: string;
+  phoneLabel?: string;
+  subjectLabel?: string;
+  messageLabel?: string;
+  submitLabel?: string;
+  loadingLabel?: string;
+  successMessage?: string;
+  errorMessage?: string;
+  nameValidation?: string;
+  emailValidation?: string;
+  subjectValidation?: string;
+  messageValidation?: string;
+  validationMessages?: ContactFormValidationData;
+}
+
+export interface ContactMapData {
+  enabled?: boolean;
+  url?: string;
+}
+
+export interface ContactData {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  contactDetails?: ContactDetailsData;
+  form?: ContactFormData;
+  map?: ContactMapData;
+}
+
+
