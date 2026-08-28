@@ -1,6 +1,6 @@
 export const SITE_CONFIG = {
-  nameAr: "المركز القومي لبحوث السموم البيئية والسريرية",
-  shortNameAr: "مركز بحوث السموم",
+  nameAr: "المركز القومي للسموم الاكلينيكية و البيئية",
+  shortNameAr: "مركز السموم الإكلينيكية والبيئية",
   universityAr: "جامعة القاهرة",
   nameEn: "National Center of Environmental and Clinical Toxicology Research",
   shortNameEn: "NECTR",
