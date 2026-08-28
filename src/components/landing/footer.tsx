@@ -3,6 +3,8 @@ import { Phone, MapPin } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SITE_CONFIG } from "@/lib/constants";
 
+const FOOTER_TITLE = "المركز القومي للسموم الإكلينيكية والبيئية";
+
 const FOOTER_NAV = [
   { title: "الرئيسية", href: "#home" },
   { title: "عن المركز", href: "#about" },
@@ -11,7 +13,7 @@ const FOOTER_NAV = [
   { title: "تواصل معنا", href: "#contact" },
 ] as const;
 
-const PHONE = "+20 2 23647545";
+const PHONE = "+20 2 23640402";
 const ADDRESS = "قصر العيني – كلية الطب، المنيل، القاهرة، 11956، مصر";
 
 export function Footer() {
@@ -24,7 +26,7 @@ export function Footer() {
           {/* Brand */}
           <div className="md:col-span-5 space-y-4">
             <p className="text-lg font-bold leading-snug text-white">
-              {SITE_CONFIG.nameAr}
+              {FOOTER_TITLE}
             </p>
             <p className="text-sm text-slate-400 leading-relaxed">
               كلية الطب – {SITE_CONFIG.universityAr}
@@ -80,7 +82,7 @@ export function Footer() {
 
         <div className="mt-10 pt-6 border-t border-white/10">
           <p className="text-xs text-slate-500 text-center leading-relaxed">
-            © {year} {SITE_CONFIG.nameAr} – {SITE_CONFIG.universityAr}. جميع الحقوق
+            © {year} {FOOTER_TITLE} – {SITE_CONFIG.universityAr}. جميع الحقوق
             محفوظة.
           </p>
         </div>
