@@ -84,7 +84,7 @@ export function Navbar({ data }: NavbarProps) {
         >
           {/* Logo image or icon */}
           {logoUrl ? (
-            <div className="relative w-9 h-9 sm:w-12 sm:h-12 rounded-lg overflow-hidden bg-white p-1 shadow-sm transition-transform duration-200 group-hover:scale-105 shrink-0 flex items-center justify-center">
+            <div className="relative w-14 h-14 sm:w-12 sm:h-12 rounded-lg overflow-hidden bg-white p-1 shadow-sm transition-transform duration-200 group-hover:scale-105 shrink-0 flex items-center justify-center">
               <Image
                 src={logoUrl}
                 alt={logoAlt}
@@ -94,9 +94,9 @@ export function Navbar({ data }: NavbarProps) {
               />
             </div>
           ) : (
-            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-lg bg-white/10 text-white flex items-center justify-center border border-white/15 shadow-sm transition-transform duration-200 group-hover:scale-105 shrink-0">
+            <div className="w-14 h-14 sm:w-12 sm:h-12 rounded-lg bg-white/10 text-white flex items-center justify-center border border-white/15 shadow-sm transition-transform duration-200 group-hover:scale-105 shrink-0">
               <svg
-                className="w-5 h-5 sm:w-7 sm:h-7 text-white"
+                className="w-8 h-8 sm:w-7 sm:h-7 text-white"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -109,13 +109,12 @@ export function Navbar({ data }: NavbarProps) {
             </div>
           )}
 
-          {/* Brand text — abbreviated on xs, full on sm+ */}
-          <div className="flex flex-col text-right min-w-0">
-            <span className="text-small sm:text-body-medium font-bold text-white leading-tight group-hover:text-slate-300 transition-colors truncate max-w-[160px] sm:max-w-none">
-              <span className="hidden sm:inline">{brandName}</span>
-              <span className="sm:hidden">{SITE_CONFIG.shortNameAr}</span>
+          {/* Brand text — hidden on mobile, full name on sm+ */}
+          <div className="hidden sm:flex flex-col text-right min-w-0">
+            <span className="text-body-medium font-bold text-white leading-tight group-hover:text-slate-300 transition-colors">
+              {brandName}
             </span>
-            <span className="hidden sm:block text-small text-slate-400 font-normal leading-tight">
+            <span className="text-small text-slate-400 font-normal leading-tight">
               {brandSubtitle}
             </span>
           </div>
