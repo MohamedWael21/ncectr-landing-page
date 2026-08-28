@@ -40,12 +40,11 @@ export const navigation = defineType({
       type: "array",
       of: [defineArrayMember({ type: "navItem" })],
       initialValue: [
-        { title: "الرئيسية", href: "/", icon: "home", isVisible: true, order: 1 },
+        { title: "الرئيسية", href: "#home", icon: "home", isVisible: true, order: 1 },
         { title: "عن المركز", href: "#about", icon: "info", isVisible: true, order: 2 },
         { title: "الخدمات", href: "#services", icon: "briefcase", isVisible: true, order: 3 },
         { title: "التدريب", href: "#training", icon: "graduation-cap", isVisible: true, order: 4 },
-        { title: "الإحصائيات", href: "#statistics", icon: "bar-chart-3", isVisible: true, order: 5 },
-        { title: "تواصل معنا", href: "#contact", icon: "phone", isVisible: true, order: 6 },
+        { title: "تواصل معنا", href: "#contact", icon: "phone", isVisible: true, order: 5 },
       ],
     }),
     defineField({

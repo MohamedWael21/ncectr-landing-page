@@ -15,13 +15,16 @@ interface NavbarProps {
 }
 
 const DEFAULT_NAV_ITEMS: NavItemData[] = [
-  { title: "الرئيسية", href: "/", icon: "home", isVisible: true, order: 1 },
+  { title: "الرئيسية", href: "#home", icon: "home", isVisible: true, order: 1 },
   { title: "عن المركز", href: "#about", icon: "info", isVisible: true, order: 2 },
   { title: "الخدمات", href: "#services", icon: "briefcase", isVisible: true, order: 3 },
   { title: "التدريب", href: "#training", icon: "graduation-cap", isVisible: true, order: 4 },
-  { title: "الإحصائيات", href: "#statistics", icon: "bar-chart-3", isVisible: true, order: 5 },
-  { title: "تواصل معنا", href: "#contact", icon: "phone", isVisible: true, order: 6 },
+  { title: "تواصل معنا", href: "#contact", icon: "phone", isVisible: true, order: 5 },
 ];
+
+function isStatisticsNavItem(item: NavItemData): boolean {
+  return item.href === "#statistics" || item.title === "الإحصائيات";
+}
 
 export function Navbar({ data }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -64,7 +67,7 @@ export function Navbar({ data }: NavbarProps) {
   const rawItems = data?.items && data.items.length > 0 ? data.items : DEFAULT_NAV_ITEMS;
 
   const sortedItems = [...rawItems]
-    .filter((item) => item.isVisible !== false)
+    .filter((item) => item.isVisible !== false && !isStatisticsNavItem(item))
     .sort((a, b) => (a.order || 0) - (b.order || 0));
 
   return (
@@ -75,7 +78,7 @@ export function Navbar({ data }: NavbarProps) {
       <Container className="flex items-center justify-between gap-1 sm:gap-4">
         {/* Brand Area */}
         <Link
-          href="/"
+          href="#home"
           className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-md p-1"
           aria-label={`${brandName} - ${brandSubtitle}`}
         >

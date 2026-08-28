@@ -4,6 +4,8 @@ import { About } from "@/components/landing/about";
 import { Services } from "@/components/landing/services";
 import { Training } from "@/components/landing/training";
 import { Contact } from "@/components/landing/contact";
+import { Footer } from "@/components/landing/footer";
+import { OrganizationJsonLd } from "@/components/seo/json-ld";
 import { sanityFetch } from "@/sanity/lib/client";
 import {
   NAVIGATION_QUERY,
@@ -22,7 +24,7 @@ import {
   ContactData,
 } from "@/types/landing";
 
-export const revalidate = 0; // Fresh content fetch during development/editing
+export const revalidate = 60;
 
 export default async function Home() {
   let navData: NavigationData | undefined;
@@ -62,6 +64,7 @@ export default async function Home() {
 
   return (
     <>
+      <OrganizationJsonLd />
       <Navbar data={navData} />
       <main>
         <Hero data={heroData} />
@@ -70,6 +73,7 @@ export default async function Home() {
         <Training data={trainingData} />
         <Contact data={contactData} />
       </main>
+      <Footer />
     </>
   );
 }

@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { Container } from "@/components/ui/Container";
 import { ContactInfo } from "@/components/landing/contact-info";
@@ -63,16 +61,16 @@ export function Contact({ data }: ContactProps) {
         {/* Header Section */}
         <div className="max-w-3xl mb-12 sm:mb-16">
           {content.eyebrow && (
-            <span className="inline-block px-3 py-1 mb-3 text-xs font-semibold tracking-wider text-[#0B0C0E] bg-[#FFFFFF] border border-[#E2E2DF] rounded-md shadow-xs">
+            <h2
+              id="contact-heading"
+              className="inline-block px-3 py-1 mb-3 text-xs font-semibold tracking-wider text-[#0B0C0E] bg-[#FFFFFF] border border-[#E2E2DF] rounded-md shadow-xs"
+            >
               {content.eyebrow}
-            </span>
+            </h2>
           )}
-          <h2
-            id="contact-heading"
-            className="text-3xl sm:text-4xl font-extrabold text-[#0B0C0E] tracking-tight mb-4 leading-tight"
-          >
+          <p className="text-3xl sm:text-4xl font-extrabold text-[#0B0C0E] tracking-tight mb-4 leading-tight">
             {content.title}
-          </h2>
+          </p>
           {content.description && (
             <p className="text-base sm:text-lg text-[#525866] leading-relaxed max-w-2xl">
               {content.description}

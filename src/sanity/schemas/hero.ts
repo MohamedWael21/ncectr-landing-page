@@ -7,8 +7,9 @@ export const hero = defineType({
   fields: [
     defineField({
       name: "title",
-      title: "العنوان الرئيسي (H1 Title)",
+      title: "الشعار التعريفي (Tagline)",
       type: "string",
+      description: "يُعرض أسفل اسم المركز في القسم الرئيسي — وليس كعنوان H1",
       initialValue: "خبرة متخصصة في مواجهة مخاطر السموم وحماية المجتمع",
       validation: (Rule) => Rule.required(),
     }),

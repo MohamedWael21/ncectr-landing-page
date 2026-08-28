@@ -148,7 +148,6 @@ interface ServicesProps {
 export function Services({ data }: ServicesProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
-  const eyebrow = data?.eyebrow || DEFAULT_DATA.eyebrow;
   const title = data?.title || DEFAULT_DATA.title;
   const description = data?.description || DEFAULT_DATA.description;
 
@@ -168,16 +167,14 @@ export function Services({ data }: ServicesProps) {
           {/* ── Left (RTL: right) — Sticky intro column ── */}
           <aside className="services-intro" aria-label="مقدمة قسم الخدمات">
             <div className="services-intro__inner">
-              {/* Eyebrow */}
-              <p className="services-intro__eyebrow" aria-label="وصف القسم">
+              {/* Section heading */}
+              <h2 id="services-heading" className="services-intro__eyebrow">
                 <span className="services-intro__eyebrow-line" aria-hidden="true" />
-                {eyebrow}
-              </p>
-
-              {/* Heading */}
-              <h2 id="services-heading" className="services-intro__title">
-                {title}
+                خدماتنا
               </h2>
+
+              {/* Lead title */}
+              <p className="services-intro__title">{title}</p>
 
               {/* Description */}
               <p className="services-intro__desc">{description}</p>

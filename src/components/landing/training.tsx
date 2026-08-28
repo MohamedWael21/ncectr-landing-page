@@ -167,7 +167,6 @@ interface TrainingProps {
 }
 
 export function Training({ data }: TrainingProps) {
-  const eyebrow = data?.eyebrow || DEFAULT_TRAINING_DATA.eyebrow;
   const title = data?.title || DEFAULT_TRAINING_DATA.title;
   const description = data?.description || DEFAULT_TRAINING_DATA.description;
   const introduction =
@@ -205,17 +204,15 @@ export function Training({ data }: TrainingProps) {
         {/* ── 1. Section Header & Lead Introduction ── */}
         <div className="training-header">
           <div className="training-header__intro-column">
-            {/* Eyebrow badge */}
-            <p className="training-eyebrow" aria-label="عنوان فرعي">
+            {/* Section heading */}
+            <h2 id="training-heading" className="training-eyebrow">
               <span className="training-eyebrow__line" aria-hidden="true" />
               <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{eyebrow}</span>
-            </p>
-
-            {/* Main Title */}
-            <h2 id="training-heading" className="training-title">
-              {title}
+              <span>التدريب</span>
             </h2>
+
+            {/* Lead title */}
+            <p className="training-title">{title}</p>
 
             {/* Description */}
             <p className="training-desc">{description}</p>

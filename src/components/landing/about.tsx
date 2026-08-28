@@ -155,7 +155,7 @@ export function About({ data }: AboutProps) {
                   /* Institutional Tasteful SVG Visual Placeholder */
                   <div className="absolute inset-0 bg-gradient-to-br from-neutral-50 via-neutral-100 to-neutral-200/60 p-6 flex flex-col justify-between items-center text-center">
                     <div className="w-full flex justify-between items-center opacity-40 text-neutral-400">
-                      <span className="text-xs font-mono">NCECTR • CAIRO UNIV</span>
+                      <span className="text-xs">جامعة القاهرة</span>
                       <Building2 className="w-5 h-5" />
                     </div>
 
@@ -163,9 +163,9 @@ export function About({ data }: AboutProps) {
                       <div className="w-16 h-16 rounded-2xl bg-white border border-neutral-200 shadow-sm flex items-center justify-center mb-4 text-neutral-800">
                         <Building2 className="w-8 h-8 stroke-[1.5]" />
                       </div>
-                      <h4 className="text-base font-bold text-neutral-800 mb-1">
+                      <p className="text-base font-bold text-neutral-800 mb-1">
                         المركز القومي لبحوث السموم
-                      </h4>
+                      </p>
                       <p className="text-xs text-neutral-500 font-medium">
                         مستشفيات جامعة القاهرة - قصر العيني
                       </p>
@@ -185,15 +185,15 @@ export function About({ data }: AboutProps) {
 
           {/* Text Content Column */}
           <div className="lg:col-span-7">
-            {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 border border-neutral-200 text-xs font-bold text-neutral-700 mb-4 tracking-wide">
-              <span>{eyebrow}</span>
-            </div>
-
-            {/* H2 Title */}
-            <h2 className="text-3xl sm:text-4xl lg:text-4xl font-extrabold text-neutral-900 leading-tight mb-6 tracking-tight">
-              {title}
+            {/* Section heading */}
+            <h2 className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 border border-neutral-200 text-xs font-bold text-neutral-700 mb-4 tracking-wide">
+              {eyebrow}
             </h2>
+
+            {/* Lead title */}
+            <p className="text-3xl sm:text-4xl lg:text-4xl font-extrabold text-neutral-900 leading-tight mb-6 tracking-tight">
+              {title}
+            </p>
 
             {/* Lead Description */}
             <p className="text-lg md:text-xl text-neutral-800 font-medium leading-relaxed mb-8 border-r-2 border-neutral-900 pr-4">

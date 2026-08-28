@@ -1,6 +1,19 @@
-import { metadata, viewport } from "next-sanity/studio";
+import type { Metadata } from "next";
+import { metadata as studioMetadata, viewport } from "next-sanity/studio";
 
-export { metadata, viewport };
+export { viewport };
+
+export const metadata: Metadata = {
+  ...studioMetadata,
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
+};
 
 export default function StudioLayout({
   children,

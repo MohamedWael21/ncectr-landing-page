@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { MapPin, Phone, Building2, Landmark, Compass } from "lucide-react";
 import { ContactDetailsData, ContactMapData } from "@/types/landing";
@@ -95,7 +93,9 @@ export function ContactInfo({ details, map }: ContactInfoProps) {
         {map?.enabled && map.url ? (
           <div className="space-y-4">
             <p className="text-xs text-white/80 leading-relaxed">
-              يقع المركز القومي للبحوث والمعالجة المقدّمة للسموم داخل حرم كلية الطب جامعة القاهرة بالمنيل، ويسهل الوصول إليه عبر مدخل مستشفيات قصر العيني.
+              يقع المركز القومي لبحوث السموم البيئية والسريرية داخل حرم كلية الطب
+              جامعة القاهرة بالمنيل، ويسهل الوصول إليه عبر مدخل مستشفيات قصر
+              العيني.
             </p>
             <a
               href={map.url}
@@ -109,15 +109,11 @@ export function ContactInfo({ details, map }: ContactInfoProps) {
             </a>
           </div>
         ) : (
-          <div className="space-y-3">
-            <p className="text-xs text-white/80 leading-relaxed">
-              يقع المركز القومي للبحوث والمعالجة المقدّمة للسموم داخل حرم كلية الطب جامعة القاهرة بالمنيل، ويسهل الوصول إليه عبر مدخل مستشفيات قصر العيني.
-            </p>
-            <div className="p-3 rounded bg-white/5 border border-white/10 text-xs text-white/90 space-y-1">
-              <div className="font-semibold">ساعات العمل واستقبال الاستفسارات:</div>
-              <div className="text-white/70">الأحد – الخميس: 8:30 صباحًا حتى 2:30 ظهرًا</div>
-            </div>
-          </div>
+          <p className="text-xs text-white/80 leading-relaxed">
+            يقع المركز القومي لبحوث السموم البيئية والسريرية داخل حرم كلية الطب
+            جامعة القاهرة بالمنيل، ويسهل الوصول إليه عبر مدخل مستشفيات قصر
+            العيني.
+          </p>
         )}
       </div>
     </div>

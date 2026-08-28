@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -51,8 +49,7 @@ const FALLBACK_LOGOS = [
 ];
 
 export function Hero({ data }: HeroProps) {
-  /* ── Text ──────────────────────────────────────────────────────────────── */
-  const title =
+  const tagline =
     data?.title || "خبرة متخصصة في مواجهة مخاطر السموم وحماية المجتمع";
   const description =
     data?.description ||
@@ -73,7 +70,7 @@ export function Hero({ data }: HeroProps) {
 
   return (
     <section
-      id="hero"
+      id="home"
       className="hero-section relative overflow-hidden"
       aria-label="القسم الرئيسي"
     >
@@ -186,10 +183,19 @@ export function Hero({ data }: HeroProps) {
 
 
 
-              {/* H1 Title */}
-              <h1 className="text-display text-white font-extrabold tracking-tight mb-5 leading-[1.25] max-w-2xl">
-                {title}
+              {/* H1 — Organization name */}
+              <h1 className="text-display text-white font-extrabold tracking-tight mb-3 leading-[1.25] max-w-2xl">
+                {SITE_CONFIG.nameAr}
               </h1>
+
+              <p className="text-sm sm:text-base text-white/50 font-medium mb-4">
+                كلية الطب – {SITE_CONFIG.universityAr}
+              </p>
+
+              {/* Tagline */}
+              <p className="text-h2 text-white/90 font-semibold mb-5 leading-snug max-w-2xl">
+                {tagline}
+              </p>
 
               {/* Description */}
               <p className="text-body text-white/70 max-w-xl mb-8 leading-relaxed font-normal">
